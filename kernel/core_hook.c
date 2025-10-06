@@ -42,7 +42,6 @@
 #include "manager.h"
 #include "selinux/selinux.h"
 #include "throne_tracker.h"
-#include "throne_tracker.h"
 #include "kernel_compat.h"
 
 static bool ksu_module_mounted = false;
@@ -709,7 +708,7 @@ static struct security_hook_list ksu_hooks[] = {
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 8, 0)
 const struct lsm_id ksu_lsmid = {
 	.name = "ksu",
-	.id = 912,
+	.id = LSM_ID_KSU,
 };
 #endif
 
