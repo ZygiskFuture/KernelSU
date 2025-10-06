@@ -546,7 +546,6 @@ static bool add_filename_trans(struct policydb *db, const char *s,
 	}
 
 	if (trans == NULL) {
-#if 
 		trans = (struct filename_trans_datum *)kcalloc(1 , sizeof(*trans), GFP_ATOMIC);
 		struct filename_trans_key *new_key =
 			(struct filename_trans_key *)kmalloc(sizeof(*new_key), GFP_ATOMIC);
