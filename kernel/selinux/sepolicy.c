@@ -546,11 +546,10 @@ static bool add_filename_trans(struct policydb *db, const char *s,
 	}
 
 	if (trans == NULL) {
-		trans = (struct filename_trans_datum *)kcalloc(sizeof(*trans),
-							       1, GFP_ATOMIC);
+#if 
+		trans = (struct filename_trans_datum *)kcalloc(1 , sizeof(*trans), GFP_ATOMIC);
 		struct filename_trans_key *new_key =
-			(struct filename_trans_key *)kmalloc(sizeof(*new_key),
-							     GFP_ATOMIC);
+			(struct filename_trans_key *)kmalloc(sizeof(*new_key), GFP_ATOMIC);
 		*new_key = key;
 		new_key->name = kstrdup(key.name, GFP_ATOMIC);
 		trans->next = last;
@@ -851,3 +850,4 @@ bool ksu_genfscon(struct policydb *db, const char *fs_name, const char *path,
 {
 	return add_genfscon(db, fs_name, path, ctx);
 }
+#include <linux/gfp.h>
